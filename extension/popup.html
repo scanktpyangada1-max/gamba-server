@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            width: 350px;
+            padding: 15px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        h2 {
+            margin: 0 0 15px 0;
+            font-size: 18px;
+            text-align: center;
+        }
+        .status {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .connected { background: #00ff00; }
+        .disconnected { background: #ff0000; }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 13px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .info {
+            font-size: 11px;
+            margin-top: 10px;
+            opacity: 0.8;
+            text-align: center;
+        }
+        .presets {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        .preset-btn {
+            flex: 1;
+            padding: 5px;
+            font-size: 11px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .preset-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+    <h2>🎰 Gamba Claimer</h2>
+    
+    <div class="status">
+        <span class="status-indicator disconnected" id="statusIndicator"></span>
+        <span id="statusText">Connecting...</span>
+    </div>
+
+    <div class="input-group">
+        <label>Server URL</label>
+        <div class="presets">
+            <button class="preset-btn" id="cloudBtn">Cloud</button>
+            <button class="preset-btn" id="localBtn">Local</button>
+        </div>
+        <input type="text" id="serverUrl" placeholder="wss://your-server.claw.cloud">
+    </div>
+
+    <button id="saveBtn">💾 Save & Reconnect</button>
+
+    <div class="info">
+        Cloud: wss://your-server.claw.cloud<br>
+        Local: ws://localhost:8080
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

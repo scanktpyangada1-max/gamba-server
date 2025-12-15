@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  gamba-server:
+    build: .
+    container_name: gamba-claimer-server
+    restart: unless-stopped
+    ports:
+      - "8080:8080"  # WebSocket port
+      - "3000:3000"  # Health check port
+    environment:
+      - WS_PORT=8080
+      - HEALTH_PORT=3000
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
+      - DISCORD_CHANNEL_ID=${DISCORD_CHANNEL_ID:-1442273829534830682}
+      - PUSHER_APP_KEY=${PUSHER_APP_KEY:-32cbd69e4b950bf97679}
+      - PUSHER_CLUSTER=${PUSHER_CLUSTER:-us2}
+      - KICK_CHAT_ID=${KICK_CHAT_ID:-72940405}
+      - KICK_TARGET_USERNAME=${KICK_TARGET_USERNAME:-fxy0z}
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
